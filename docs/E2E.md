@@ -39,7 +39,7 @@ CI=1 pnpm test:e2e
 
 The project ships `playwright.config.ts` which configures:
 - `baseURL` pointing to the local dev server (`http://127.0.0.1:3000`).
-- `webServer` section that runs `pnpm exec next dev --hostname 127.0.0.1 --port 3000` when tests start. `NEXTAUTH_SECRET` is passed through the `env` option: `src/env.ts` requires at least 32 characters, so when the variable is unset or shorter than that, the config falls back to a 33-character e2e-only value (never used outside the Playwright dev server).
+- `webServer` section that runs `pnpm exec next dev --hostname 127.0.0.1 --port 3000` when tests start. `DATABASE_URL` and `NEXTAUTH_SECRET` are passed through the `env` option. When they are unset, the config uses e2e-only fallback values (never used outside the Playwright dev server); `NEXTAUTH_SECRET` is also replaced when it is shorter than 32 characters.
 - reporters: HTML, GitHub, and `json` (for CI summaries).
 - artifacts: `trace`, `screenshot` and `video` policy on failure.
 

@@ -3,17 +3,20 @@ import { defineConfig, devices } from '@playwright/test';
 const PORT = 3000;
 const HOSTNAME = '127.0.0.1';
 
-// src/env.ts requires NEXTAUTH_SECRET to be at least 32 characters. The CI e2e
-// job does not provide one, so fall back to an e2e-only value that is long
-// enough. It is only ever passed to the Playwright dev server.
+// src/env.ts requires DATABASE_URL and a NEXTAUTH_SECRET of at least 32
+// characters. The CI e2e job does not provide either value, so fall back to
+// e2e-only values. They are only ever passed to the Playwright dev server.
 const NEXTAUTH_SECRET_MIN_LENGTH = 32;
 const E2E_FALLBACK_NEXTAUTH_SECRET = 'e2e-secret-'.repeat(3);
+const E2E_FALLBACK_DATABASE_URL =
+  'postgresql://e2e:e2e@127.0.0.1:5432/cookbook_e2e';
 const configuredNextAuthSecret = process.env.NEXTAUTH_SECRET;
 const nextAuthSecret =
   configuredNextAuthSecret &&
   configuredNextAuthSecret.length >= NEXTAUTH_SECRET_MIN_LENGTH
     ? configuredNextAuthSecret
     : E2E_FALLBACK_NEXTAUTH_SECRET;
+const databaseUrl = process.env.DATABASE_URL || E2E_FALLBACK_DATABASE_URL;
 
 export default defineConfig({
   testDir: './e2e',
@@ -52,10 +55,12 @@ export default defineConfig({
   ],
   webServer: {
     command: `pnpm exec next dev --hostname ${HOSTNAME} --port ${PORT}`,
-    // Ensure a valid NEXTAUTH_SECRET (>= 32 characters) is defined for the dev
-    // server used by Playwright. It is passed through `env` rather than the
-    // shell command, so unusual characters in a configured secret are safe.
-    env: { NEXTAUTH_SECRET: nextAuthSecret },
+    // Pass validated values through `env` rather than the shell command, so
+    // unusual characters in configured secrets are safe.
+    env: {
+      DATABASE_URL: databaseUrl,
+      NEXTAUTH_SECRET: nextAuthSecret,
+    },
     url: `http://${HOSTNAME}:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 180_000,
