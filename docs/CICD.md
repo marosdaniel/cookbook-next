@@ -114,7 +114,7 @@ quality-checks + e2e
 | ------------------------------ | -------------------------------- | -------------------------------------------------------------------------------------- |
 | Checkout code                  | `actions/checkout@v7`            | Clones the repository at the triggering commit                                         |
 | Setup pnpm                     | `pnpm/action-setup@v6`           | Installs pnpm 12.3.4, matching the `packageManager` field in `package.json`            |
-| Setup Node.js                  | `actions/setup-node@v7`          | Installs Node.js 24 and restores the pnpm dependency cache                             |
+| Setup Node.js                  | `actions/setup-node@v7`          | Installs Node.js 26.13 and restores the pnpm dependency cache                         |
 | Install dependencies           | `pnpm install --frozen-lockfile` | Installs all project dependencies from the lockfile                                    |
 | Run Biome Lint                 | `pnpm lint:fix`                  | Runs Biome static analysis and auto-fixes formatting issues                            |
 | Verify GraphQL generated types | `pnpm codegen:check`             | Verifies generated GraphQL types are synchronized with the schema and client documents |

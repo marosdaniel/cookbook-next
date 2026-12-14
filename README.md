@@ -92,7 +92,7 @@
 
 ### Prerequisites
 
-- **Node.js** 24.x
+- **Node.js** 26.13+
 - **pnpm** 12.11.2
 - **Postgres / Neon** (Postgres-compatible, e.g. Neon serverless)
 
