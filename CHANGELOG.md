@@ -18,7 +18,6 @@
 - **admin:** render dashboard charts without extra dependencies ([69e2fb4](https://github.com/marosdaniel/cookbook-next/commit/69e2fb4fc733ebcda3449c23ade65ecc1f320923))
 - **layout:** import theme color constant from a server safe module ([48d0572](https://github.com/marosdaniel/cookbook-next/commit/48d0572be871e8480ce908c15fa54a87ea1297bb))
 
-
 ### Features
 
 - **admin:** add user dashboard with charts and a searchable user list ([c0dc805](https://github.com/marosdaniel/cookbook-next/commit/c0dc8052bbc419e695a6775e4df649f92bb91b7e))
@@ -38,7 +37,6 @@
 - **prisma:** define referential action for recipe author ([bb93546](https://github.com/marosdaniel/cookbook-next/commit/bb93546a4dc28001b15c925e81b8180aa631ace4))
 - **user:** invalidate caches and audit admin account deletions ([bc2728e](https://github.com/marosdaniel/cookbook-next/commit/bc2728ed20c58adaec97452f0611506bba0c11d7))
 
-
 ### Features
 
 - **admin:** transactional audit log for destructive actions ([037df99](https://github.com/marosdaniel/cookbook-next/commit/037df99776fba862de5f19df61f9a6b3b90934db))
@@ -48,7 +46,6 @@
 - **observability:** structured logging with pino ([b52f216](https://github.com/marosdaniel/cookbook-next/commit/b52f21610db98bb66dee578f51407210d14954be))
 - **ratelimit:** per-group limiters on resolved operation ([371bf26](https://github.com/marosdaniel/cookbook-next/commit/371bf2617959c25384638a61e5339728fa928407))
 - **recipe:** keyset-paginated trigram search ([6e361ca](https://github.com/marosdaniel/cookbook-next/commit/6e361ca60b5886b25d58a722c84f9f1724357785))
-
 
 ### Performance Improvements
 
@@ -60,7 +57,6 @@
 ### Bug Fixes
 
 - update locator for sign-up submit button in signup test cases ([131e326](https://github.com/marosdaniel/cookbook-next/commit/131e326aebece0c478df9bae385411f75ed31742))
-
 
 ### Features
 
@@ -137,7 +133,6 @@
 ### Bug Fixes
 
 - correct merge function parameters for pagination in Apollo client cache ([8073833](https://github.com/marosdaniel/cookbook-next/commit/80738336cc33e6c3fead15fcfc3f200268a1b889))
-
 
 ### Features
 
@@ -240,7 +235,6 @@
 
 - update recipe-related strings for better clarity in German, English, and Hungarian locales ([e4c7fe5](https://github.com/marosdaniel/cookbook-next/commit/e4c7fe58f7806e5f30bad9f4521c31f4c92436bc))
 
-
 ### Features
 
 - implement ReadingProgress component with updated styles and add tests ([6ece271](https://github.com/marosdaniel/cookbook-next/commit/6ece271e1761d90edce0c8760ed38dde869097ed))
@@ -250,7 +244,6 @@
 ### Bug Fixes
 
 - update Anchor component props type to use ComponentPropsWithoutRef<'a'> ([df38315](https://github.com/marosdaniel/cookbook-next/commit/df3831517458c55a6eab96b383cf66e4d4b8adbc))
-
 
 ### Features
 
@@ -282,7 +275,6 @@
 - update recipe detail page tests for carousel functionality and enhance styles for dark mode ([aa698ee](https://github.com/marosdaniel/cookbook-next/commit/aa698eebf6faa079cbc9377435da603c7deabacf))
 - update RecipeHero component to display creator information and adjust styles for dark mode ([90fad32](https://github.com/marosdaniel/cookbook-next/commit/90fad32a7fd72e499ed17c3c90a7a5ae786d6f9f))
 
-
 ### Features
 
 - add meadow green color to lightTheme and update RecipeSteps styles ([914d953](https://github.com/marosdaniel/cookbook-next/commit/914d953a13808af830837c6f1f7fb7f3a39a8d5b))
@@ -294,7 +286,6 @@
 - add missing newline at end of locale JSON files ([4ec4269](https://github.com/marosdaniel/cookbook-next/commit/4ec426977f7dbb234bab9bf3c66923503dc05cb3))
 - update Playwright config to use corepack for running the dev server command ([a83c731](https://github.com/marosdaniel/cookbook-next/commit/a83c7316b0e9f2da108eb1947c1560d5841cbba4))
 - update Playwright config to use HOSTNAME variable for baseURL and webServer URL ([b77d9b9](https://github.com/marosdaniel/cookbook-next/commit/b77d9b978af084d0fabce5f0b5dccd8ea9718879))
-
 
 ### Features
 
@@ -325,7 +316,6 @@
 
 - remove email field from createUser mutation response ([8759480](https://github.com/marosdaniel/cookbook-next/commit/8759480940e60ff70b8f3292dc4228eb055a5a6c))
 
-
 ### Features
 
 - add translation support for validation in forms and update German locale entries ([24d2769](https://github.com/marosdaniel/cookbook-next/commit/24d27693d3ac730767f59614568744819ade51d2))
@@ -349,7 +339,6 @@
 
 - adjust navbar width for responsive design in Shell component ([371d31c](https://github.com/marosdaniel/cookbook-next/commit/371d31c6068270165e7a36b5649e3f68bb16ac9b))
 - update request type in GraphQL route and enhance metadata fetching logic ([6c50641](https://github.com/marosdaniel/cookbook-next/commit/6c506410a35e6aeefe73c159d14e1ed4421d727c))
-
 
 ### Features
 
@@ -398,7 +387,6 @@
 ### Bug Fixes
 
 - update notification colors to teal and enhance success messages in login and signup tests ([44b696d](https://github.com/marosdaniel/cookbook-next/commit/44b696d145a4db7b8374fef4d9b2104a29985cac))
-
 
 ### Features
 
@@ -489,7 +477,6 @@
 
 - remove redundant line-clamp property from title and description styles ([4428869](https://github.com/marosdaniel/cookbook-next/commit/4428869a41744d0dfabc1d3ecd54ccef9ce7e60a))
 
-
 ### Features
 
 - enhance recipe detail handling with initial recipe support and JSON-LD integration ([55ad3e8](https://github.com/marosdaniel/cookbook-next/commit/55ad3e8c8cc37bdc123f33d4f6ca6f2d3faba9e5))
@@ -508,7 +495,6 @@
 - add Text mock to @mantine/core in RecipeCarousel tests ([2e563ce](https://github.com/marosdaniel/cookbook-next/commit/2e563cebb58858e3214dbe9051135b2adb9a81fd))
 - remove unnecessary 'undefined' type from value prop in InputProps and TextareaProps ([c118c5d](https://github.com/marosdaniel/cookbook-next/commit/c118c5d48c221653a883b1dbb437b77a3ba1461c))
 - update import paths for @mantine/core mocks in RecipeRating and RecipeCarousel tests ([8150c39](https://github.com/marosdaniel/cookbook-next/commit/8150c39a5a38aa2ac9540ef5bf1ea7fa1b3325a6))
-
 
 ### Features
 
@@ -551,7 +537,6 @@
 - Enhance type safety for form field paths in Ingredients and Steps sections ([50a5b37](https://github.com/marosdaniel/cookbook-next/commit/50a5b374dd24a9df5caa9c945ec5afb4c629eaef))
 - fix tests for recipe form hooks and enhance localization strings ([512c7f8](https://github.com/marosdaniel/cookbook-next/commit/512c7f8d2aa9be676ce21f1c5c58eeb8c1402b86))
 
-
 ### Features
 
 - Refactor recipe form handling and improve localization strings ([4c349af](https://github.com/marosdaniel/cookbook-next/commit/4c349af45f5bd3a29cb59ac4ee1f17993fa5c308))
@@ -585,7 +570,6 @@
 ### Bug Fixes
 
 - update fallback locale in ClientProviders to use 'en-gb' for improved internationalization ([947882e](https://github.com/marosdaniel/cookbook-next/commit/947882eb4fa1e0a12a6954ccc4b5939349598ae1))
-
 
 ### Features
 
@@ -630,7 +614,6 @@
 - update DB credentials audit status to reflect successful rotation and migration to .env.local ([bbf1478](https://github.com/marosdaniel/cookbook-next/commit/bbf1478600dfe326928e5c483d5590e40d73439f))
 - update recipe metadata generation to utilize SEO fields from RecipeService ([895d587](https://github.com/marosdaniel/cookbook-next/commit/895d587f8706ae471006450d2819eb0f4620ec88))
 
-
 ### Features
 
 - implement centralized error handling with notifications for GraphQL errors ([9989dbf](https://github.com/marosdaniel/cookbook-next/commit/9989dbf31fa50c0af81938b5d4afab3b41eff089))
@@ -641,7 +624,6 @@
 ### Bug Fixes
 
 - refactor rate limiter usage in wrappedHandler for clarity ([4692829](https://github.com/marosdaniel/cookbook-next/commit/46928298c04e69a5a0fb725f4fc2b1b51dfb59cc))
-
 
 ### Features
 
@@ -658,7 +640,6 @@
 ### Bug Fixes
 
 - set argon2 build option to true in pnpm-workspace.yaml ([5c9734b](https://github.com/marosdaniel/cookbook-next/commit/5c9734bb113bb94f3c555b51e64862089748a134))
-
 
 ### Features
 
@@ -778,7 +759,6 @@
 - Correct JSON formatting and add missing commas in locale files. ([4836542](https://github.com/marosdaniel/cookbook-next/commit/4836542c09e46a6409d7166d90a455c71f4acad1))
 - Update `useTranslations` mock in Footer tests to support namespaces. ([bfb7054](https://github.com/marosdaniel/cookbook-next/commit/bfb7054a424570a631b856edb77126a0ecb5a36c))
 
-
 ### Features
 
 - Implement internationalization across various components and pages, including auth forms, recipe creation, and the homepage. ([9abcdae](https://github.com/marosdaniel/cookbook-next/commit/9abcdae800d6929c5a4119b3dc7c665efaff9fbf))
@@ -853,7 +833,6 @@
 - Correct form submission disabling by using `form.isValid()` and handling async results, rather than `form.errors`. ([8b39cab](https://github.com/marosdaniel/cookbook-next/commit/8b39caba81fc4b5d9e38e422c3afb55ccd940b24))
 - Set `NEXTAUTH_SECRET` for Playwright's dev server and add error handling to `isFormSubmitDisabled` to prevent crashes. ([796a5c5](https://github.com/marosdaniel/cookbook-next/commit/796a5c55693f9b433edfdb85101e50a01cec5508))
 
-
 ### Features
 
 - Implement `isFormSubmitDisabled` utility to standardize form submission button disabling logic and refactor recipe composer types. ([0b0a3c8](https://github.com/marosdaniel/cookbook-next/commit/0b0a3c8da425c29d653aa01ca0be41f1bce47d08))
@@ -918,7 +897,6 @@
 # [2.0.0](https://github.com/marosdaniel/cookbook-next/compare/v1.40.1...v2.0.0) (2026-03-07)
 
 - feat!: migrate database from MongoDB to Neon PostgreSQL and Prisma 7 ([285ce49](https://github.com/marosdaniel/cookbook-next/commit/285ce490444a631ade63f21064bfb45d77c38275))
-
 
 ### BREAKING CHANGES
 

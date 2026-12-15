@@ -14,6 +14,7 @@ Minden variánshoz szükséges új fordítási kulcsok a 5. szekcióban.
 ## 1. Variáns A — „Refined minimal” (drop-in csere, azonos magasság)
 
 **Struktúra**: változatlan tartalom, rendezettebb hierarchia + finom felső border + motion-réteg. A legkisebb kockázatú frissítés: az AppShell-magasság marad.
+
 - Vizuális: `borderTop 1px` (`--mantine-color-default-border`), mobil `gap` 4px → `6/xs`, linkek `size="sm"` mobilon (nagyobb touch target).
 - Motion: egyszeri fade-in-up a footer tartalmán (`useInView`, StrictMode-safe), link-hover underline a Mantine `underline="hover"`-rel (marad CSS).
 
@@ -133,6 +134,7 @@ export default Footer;
 ## 2. Variáns B — „Structured” (3 oszlopos, bővíthető)
 
 **Struktúra**: brand-oszlop (logo + tagline) · navigáció (Explore: Recipes, Create) · jogi linkek; alul vékony copyright-sor. Egyetlen responsive `SimpleGrid` — nincs mobil/desktop duplikáció. Magasabb (~200px mobil / ~140px desktop) → az AppShell-ből kiköltöztetve (4. szekció).
+
 - Vizuális: felső border + `Container size="lg"` igazítás a tartalommal; oszlopcímek `Text fw={600} size="sm"`; linkek `c="dimmed"` → hoverre téma-szín.
 - Motion: oszloponkénti stagger-reveal (`listVariants` a közös [variants.ts](ux-motion-upgrade-plan-2026-08-30.md)-ből), link-hoverre 2px-es `x` eltolás (mikro-interakció, jelzi a kattinthatóságot).
 

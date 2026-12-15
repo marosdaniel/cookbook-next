@@ -36,6 +36,7 @@ A 07-06-os terv négy pillére: (a) kétrétegű route-védelem, (b) `MetadataEn
 ## 3. Jogosultsági modell — illeszkedés a meglévő rendszerhez
 
 Háromrétegű defense-in-depth, **mindhárom réteg már létező mintára épül**:
+
 1. **Proxy (korai elutasítás)** — a [routePolicies.ts](../src/lib/auth/routePolicies.ts) `admin` route family-je már definiált; a proxy `canAccessRouteFamily()` hívása lefedi. Teendő: e2e teszt, hogy nem-admin `/admin`-ra lépve redirectet kap.
 2. **Server layout guard (autoritatív)** — új `src/app/admin/layout.tsx`:
 
@@ -147,6 +148,7 @@ Fontos következmény (a 07-06 terv nem tért ki rá): a `RecipeStatus` bevezet�
 ### 5.2 Metadata: az igazságforrás rendezése
 
 Jelenleg két forrás él: a `Metadata` tábla (seedelt) és a [METADATA_DEFINITIONS](../src/lib/metadata/definitions.ts) statikus fájl (a `mapMetadataToJson` a resolver-utilban még ebből olvas!). Admin CRUD bevezetésekor:
+
 1. A `getAllMetadata`/`getMetadataByType` resolverek kizárólag DB-ből olvasnak (Redis cache, TTL 1 óra, admin-mutációnál invalidáció).
 2. A `mapMetadataToJson` a DB-s Metadata-rekordból építi a recept JSON-snapshotját (a definitions-fallback átmenetileg maradhat).
 3. A `METADATA_DEFINITIONS` fájl szerepe: **csak** a seed inputja. Komment jelzi, hogy futásidőben tilos importálni.

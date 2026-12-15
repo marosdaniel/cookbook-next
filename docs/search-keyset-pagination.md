@@ -69,6 +69,7 @@ LIMIT $take;
 ```
 
 A lekért `take = limit + 1` darab `(id, score)` sor alapján:
+
 1. Meghatározzuk a `hasNextPage` értéket (`rows.length > limit`).
 2. A megjelenítendő oldal `id` listájához egyetlen `prisma.recipe.findMany({ where: { id: { in: pageIds } }, select: RECIPE_LIST_SELECT })` hívással betöltjük a kártyaprojekciót, majd egy `Map` segítségével visszaállítjuk a pontos `(score DESC, id DESC)` sorrendet.
 3. Az `endCursor` az utolsó elem `{ score, id }` párjából képződik.

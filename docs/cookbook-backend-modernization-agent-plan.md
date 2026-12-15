@@ -104,12 +104,14 @@ Függőségi irány (egyirányú): `resolver -> service -> repository -> Prisma`
 **ELLENŐRIZD ELŐSZÖR (F3)**: keresd meg, hogy a `persistedQueryRegistry` bárhol be van-e kötve a futó kódban (route, plugin, proxy). Nézd meg, hogyan küld a kliens (Apollo Client) persisted query metaadatot. Írd le, mit találtál.
 
 **Feladat**
+
 1. Ha nincs bekötve: írj egy Apollo plugint (`src/server/graphql/plugins/allowlist.ts`, kezdetben `src/lib/graphql/plugins/`), amely a `didResolveOperation` előtt (például `requestDidStart` + `parsingDidStart`/`didResolveOperation`) a beérkező dokumentum normalizált SHA-256 hash-ét (`getPersistedQueryHashFromDocument`) ellenőrzi a `persistedQueryHashes` halmazban. Ismeretlen dokumentumot utasítson el `GraphQLError`-ral (`PERSISTED_QUERY_NOT_ALLOWED`, 400).
 2. A regiszternek tartalmaznia kell a kliens összes dokumentumát. Vesd össze az `operations.graphql`, `queries.ts`, `mutations.ts` tartalmával és a `operationsConfig.ts` műveleteivel; a hiányzókat vedd fel. A `GET_RECIPES` és hasonló, a regiszterből hiányzó, de használt műveleteket külön jelezd.
 3. Fejlesztői környezetben (`NODE_ENV !== 'production'`) legyen kikapcsolható környezeti kapcsolóval (`GRAPHQL_ALLOWLIST_ENFORCE`, alapértelmezés: bekapcsolva production-ben), hogy a GraphQL-eszközök (introspection) fejlesztéskor működjenek. A kapcsolót vedd fel az `src/env.ts`-be.
 4. Frissítsd a `docs/GRAPHQL.md` fájlt, és javítsd az audit-státusz dokumentum S6 sorát a valós állapotra.
 
 **Elfogadási feltételek**
+
 - Egy a regiszterben nem szereplő dokumentum production módban elutasításra kerül; a kliens összes műveletét átengedi.
 - Vitest teszt: ismert dokumentum átmegy, ismeretlen elbukik, normalizálás (`__typename` eltávolítás) után is egyezik.
 - Playwright E2E (ha van GraphQL-t hívó teszt) zöld.
@@ -123,6 +125,7 @@ Függőségi irány (egyirányú): `resolver -> service -> repository -> Prisma`
 **Cél (F1)**: a művelet nevétől függetlenül a ténylegesen kért Query/Mutation gyökérmezők határozzák meg, ki hívhatja.
 
 **Feladat**
+
 1. Hozz létre egy szabálytérképet: `ROOT_FIELD_POLICY: Record<string, 'PUBLIC' | 'USER' | 'ADMIN'>` a séma összes Query és Mutation mezőjére. Forrás: a jelenlegi `operationsConfig.ts` (publicOperations, userOperations, adminOperations). A térkép alapértelmezése ismeretlen mezőre: `ADMIN` (fail-closed).
 2. Írj plugint (`rootFieldAuth`), amely a `didResolveOperation`-ben a `requestContext.document` és `requestContext.operation` alapján összegyűjti a gyökérmezőket, a fragmenseket és inline fragmenseket is feloldva, majd minden mezőre ellenőrzi a szerepkört. Vázlat:
 
@@ -165,6 +168,7 @@ export function collectRootFields(
 5. Írj egy **séma-lefedettségi tesztet**: a `typeDefs`-ből összes Query/Mutation mezőre létezik szabály a térképben (új mező felvételekor a teszt elbukik).
 
 **Elfogadási feltételek**
+
 - Teszt: `mutation GetRecipes { deleteAllUser(confirmation: "DELETE_ALL") }` névhamisítással elutasításra kerül nem-admin felhasználónak.
 - Teszt: fragmentbe vagy inline fragmentbe rejtett gyökérmező is ellenőrzött.
 - A séma-lefedettségi teszt zöld.
@@ -178,6 +182,7 @@ export function collectRootFields(
 **Cél (F2, F4, F5, F18)**
 
 **Feladat**
+
 1. Az operation-specifikus rate limitet vidd át egy Apollo pluginba (`rateLimit`), amely a `didResolveOperation`-ben a gyökérmezők alapján választ limitert. A route-ban csak az olcsó, parse előtti globális (IP alapú) limiter maradjon. Túllépésnél `GraphQLError` `RATE_LIMITED` kóddal és 429 http státusszal.
 2. Cseréld a közös `strictRateLimiter` vödröt csoportonkénti limiterekre, külön prefixszel. Javasolt kiindulás (az értékeket indokold és tedd konfigurálhatóvá):
 
@@ -194,6 +199,7 @@ export function collectRootFields(
 5. Állítsd át az `analytics: true`-t konfigurálhatóra (alapértelmezés: kikapcsolva), hogy ne fogyassza fölöslegesen az Upstash ingyenes parancskeretét (500 ezer parancs/hó).
 
 **Elfogadási feltételek**
+
 - Teszt: két különböző csoport vödrei függetlenek (egy `rateRecipe` nem fogyasztja a `createRecipe` limitjét).
 - Teszt: névhamisítás nem kerüli meg a limitet.
 - Teszt: Redis-hiba esetén a tartalék limiter lép életbe.
@@ -207,6 +213,7 @@ export function collectRootFields(
 **Cél (F6)**
 
 **Feladat**
+
 1. Az `authorize` függvényben (az Auth.js `authorize(credentials, request)` második paramétere a kérés; ELLENŐRIZD a beta.32-ben) alkalmazz rate limitet két kulccsal: email (SHA-256 hash, pl. 5 próba / 15 perc) és IP (pl. 20 próba / 15 perc). Túllépéskor ugyanaz az általános hibaüzenet legyen, mint rossz jelszónál.
 2. Kisbetűsítsd az emailt (`credentials.email.toLowerCase()`), konzisztensen a regisztrációval.
 3. Időzítés-kiegyenlítés: ha nincs ilyen felhasználó, futtass egy dummy `argon2.verify`-t egy előre generált hash ellen, hogy a válaszidő ne áruljon el semmit.
@@ -214,6 +221,7 @@ export function collectRootFields(
 5. Ne logolj emailt vagy jelszót.
 
 **Elfogadási feltételek**
+
 - Teszt: `User@Example.com` és `user@example.com` ugyanazt a fiókot találja.
 - Teszt: bcrypt hash sikeres belépés után argon2-re cserélődik.
 - Teszt: limit túllépésekor nem derül ki, hogy létezik-e a fiók.
@@ -227,6 +235,7 @@ export function collectRootFields(
 **ELLENŐRIZD ELŐSZÖR (F7)**: tesztben (vagy Playwrighttal) igazold, hogy visszavont token esetén a GraphQL route 500-at ad.
 
 **Feladat**
+
 1. A route-ban az `await auth()` hívást tedd `try/catch` blokkba; hiba (visszavont session) esetén a kérés anonimként folytatódjon.
 2. Gondold át, hogy a `session` callback hibadobás helyett adhat-e `null` session-t az Auth.js v5 beta.32 szerint; ha igen, azt preferáld.
 
@@ -241,6 +250,7 @@ export function collectRootFields(
 **Cél (F8)**
 
 **Feladat**
+
 1. A `resetPassword` mindig ugyanazt az általános választ adja, akár létezik a fiók, akár nem, akár sikerül az email-küldés, akár nem.
 2. Az email-küldés a válasz után fusson a Next.js `after()` segítségével (`next/server`), a hibát logolja, de ne dobja vissza a kliensnek.
 3. Távolítsd el a nem létező email cím és a felhasználó email címének logolását (`console.log` a `resetPassword`-ben és a `setNewPassword`-ben).
@@ -269,6 +279,7 @@ export function collectRootFields(
 **Cél (F10)**
 
 **Feladat**
+
 1. **ELLENŐRIZD ELŐSZÖR**: a `prisma/migrations` alatt keresd meg a `recipes_createdBy_fkey` kényszert és az `ON DELETE` záradékát.
 2. Írd le a lehetőségeket a tulajdonosnak, és **állj meg, amíg nem dönt**:
    - (a) `onDelete: Cascade`: a felhasználó törlésekor a receptjei is törlődnek;
@@ -293,6 +304,7 @@ export function collectRootFields(
 ### B1. A plugin-ok kiemelése a `route.ts`-ből
 
 **Feladat**
+
 1. Hozd létre a `src/server/graphql/plugins/` mappát. Mozgasd át a `loggingPlugin`, `authPlugin` (vagy az A2-ben írt `rootFieldAuth`), `fieldAuthPlugin`, az A1 allowlist és az A3 rate limit plugint külön fájlokba, egy `index.ts`-ből exportálva.
 2. Mozgasd át az Apollo példány létrehozását (`server.ts`) és a kontextus-gyártót (`context.ts`). A `route.ts` ezután csak a HTTP-szintű ellenőrzéseket (metódus, content-type, törzsméret, globális limiter), a request-azonosítót és a handler hívását tartalmazza.
 3. A viselkedés nem változhat; a meglévő `route.test.ts` és `route.branch.test.ts` tesztek változatlanul (legfeljebb az importok frissítésével) zöldek.
@@ -308,6 +320,7 @@ export function collectRootFields(
 **Cél (F14)**
 
 **Feladat**
+
 1. **Jóváhagyás kell az új csomaghoz**: `neverthrow`. Ha nincs jóváhagyva, használj egyszerű, saját `Result<T, E>` típust (`{ ok: true, value } | { ok: false, error }`).
 2. Definiálj domain-hibatípusokat (`NOT_FOUND`, `FORBIDDEN`, `CONFLICT`, `VALIDATION`, `RATE_LIMITED`, `INTERNAL`) a `src/server/platform/errors.ts` fájlban.
 3. Egyetlen helyen (resolver-segéd) fordítsd a domain-hibákat `GraphQLError`-ra és a meglévő payload-alakra (`{ success, message, messageKey, statusCode }`), hogy a kliens-szerződés ne változzon.
@@ -325,6 +338,7 @@ export function collectRootFields(
 **Cél (F13)**
 
 **Feladat**
+
 1. A `RecipeService` által importált segédeket (`buildRecipeData`, `resolveRecipeMetadata`, `sanitizeRecipeInput`, `validateRequiredFields`, `NormalizedRecipeInput`) mozgasd a `src/server/modules/recipe/` alá.
 2. A `UserService` GraphQL-függő importjait (`MESSAGE_KEYS`, `resolvers/types`, generált típusok) szüntesd meg: a service saját domain-típusokat használ, az üzenetkulcsok hozzárendelése a resolverbe kerül.
 3. Hozz létre egy lint-szabályt a határ védelmére: a Biome `noRestrictedImports` override-jával tiltsd, hogy a `src/server/modules/**` importáljon a `src/server/graphql/**` vagy a `src/lib/graphql/**` mappából (a meglévő `biome.json` override mintáját kövesd).
@@ -338,6 +352,7 @@ export function collectRootFields(
 ### B4. Repository-réteg
 
 **Feladat**
+
 1. Hozz létre `RecipeRepository` és `UserRepository` modulokat, amelyek az egyetlen helyek, ahol Prisma-hívás történik az adott aggregátumra (lekérdezések, projekciók, `RECIPE_LIST_SELECT`).
 2. A service-ek a repositoryt hívják, Prisma-típusokat nem szivárogtatnak ki a modul határán.
 3. Tranzakciót igénylő többlépéses írások a repositoryn belül `prisma.$transaction`-nel fussanak.
@@ -365,6 +380,7 @@ export function collectRootFields(
 **ELLENŐRIZD ELŐSZÖR**: nézd meg a `cacheKeys.ts` kulcsformátumait, és hasonlítsd össze a `RecipeService`/`UserService` által törölt kulcsokkal. Írd le, melyik érvénytelenítés nem találja el a valódi kulcsot.
 
 **Feladat**
+
 1. Hozz létre egy `cached()` segédet a `src/server/platform/cache.ts` fájlban:
 
 ```ts
@@ -390,6 +406,7 @@ Olvasás cache-ből, hiány esetén `load`, majd írás; Redis-hiba esetén csen
 ### B7. Architektúra-határok és holt kód ellenőrzése
 
 **Feladat**
+
 1. **Jóváhagyás kell**: `knip` fejlesztői függőségként. Hozz létre egy `knip.json`-t a projekthez (belépési pontok: Next.js app, a `scripts/`, a teszt- és konfigurációs fájlok). Futtasd, és jelents a talált használatlan fájlokról, exportokról és függőségekről.
 2. Ne töröld automatikusan az összeset: a biztosan használatlanokat töröld, a bizonytalanokról készíts listát a tulajdonosnak.
 3. Adj hozzá egy `pnpm knip` scriptet a `package.json`-ba, és (opcionálisan, kérdezd meg) egy CI lépést jelentés-módban.
@@ -405,6 +422,7 @@ Olvasás cache-ből, hiány esetén `load`, majd írás; Redis-hiba esetén csen
 **Cél (F11)**
 
 **Feladat**
+
 1. **Előbb csak tervet írj** (egy rövid dokumentum a `docs/`-ba), amely leírja a keresési lekérdezést, a lapozási kurzor szerkezetét és a szűrőkkel való kombinálás módját. Állj meg a tulajdonos jóváhagyásáig.
 2. Követelmények: a keresés SQL-ben történjen `LIMIT`-tel; a rendezés (relevancia, azonosító) legyen determinisztikus; a kurzor kódolja a `(score, id)` párt; a szűrők (kategória, nehézség, címkék, főzési idő) és a keresés együtt helyes lapozást adjanak; a `LEFT JOIN ingredients` + `GROUP BY` helyett fontold meg az `EXISTS` vagy előszűrt alkérdés használatát. Vázlat:
 
@@ -443,6 +461,7 @@ LIMIT $4;
 **Cél (F16)**
 
 **Feladat**
+
 1. Az `auth.ts` `jwt` callbackjében a `sessionVersion`-t előbb a Redisből olvasd (`session:v:{userId}`, TTL 60 másodperc), hiány esetén az adatbázisból, majd írd vissza. A Redis-hiba esetén visszaesés az adatbázisra.
 2. A `sessionVersion` növelésekor (jelszóváltás, jelszó-visszaállítás, felhasználótörlés) a kulcsot azonnal töröld vagy frissítsd, hogy a visszavonás ne késsen a TTL-lel.
 3. Dokumentáld a maximális visszavonási késleltetést.
@@ -458,6 +477,7 @@ LIMIT $4;
 **Cél (F17)**
 
 **Feladat**
+
 1. A `rateRecipe` hívásait csökkentsd tranzakcióval (`$transaction`) és az `upsert` eredményének használatával; az értékelés utáni újraolvasást csak akkor tartsd meg, ha a válasz alakja megköveteli.
 2. A `userRecipes` és `userFavoriteRecipes` DataLoaderek ne töltsenek hozzávalókat és lépéseket listanézethez (`RECIPE_LIST_SELECT`), és kapjanak felső korlátot (például a `resolveQueryLimit` szerinti maximum).
 3. A `getFavoriteRecipes` és `getFollowing` használja a listaprojekciót és korlátot. A `getFollowing` felhasználónként legfeljebb 4 receptet tölt, ez maradhat, de hozzávalók nélkül.
@@ -474,6 +494,7 @@ LIMIT $4;
 **Cél (F18, F19)**
 
 **Feladat**
+
 1. A `ConsecutiveBreaker(1)` küszöböt tedd konfigurálhatóvá (alapértelmezés: 3-5 egymást követő hiba) az `src/env.ts`-ből vagy egy konstansból.
 2. A szigorú limiter 750 ms-os időkorlátját tedd konfigurálhatóvá és dokumentáld; a tartalék limiter (A3) lépjen életbe, ne 503.
 3. **ELLENŐRIZD ELŐSZÖR**: a `vercel.json` `regions` beállítását és a Neon/Upstash régióit; ha eltérnek, jelezd a tulajdonosnak (késleltetési hatás).
@@ -487,6 +508,7 @@ LIMIT $4;
 ### D1. Strukturált naplózás (pino)
 
 **Feladat**
+
 1. **Jóváhagyás kell**: `pino`.
 2. Hozz létre egy `src/server/platform/logger.ts` modult: JSON kimenet, redakció (`password`, `token`, `authorization`, `cookie`, `email`), `requestId` automatikus hozzáadása az `AsyncLocalStorage` kontextusból (a route-ban már van `requestStorage`).
 3. Cseréld a `console.*` hívásokat a service-ekben, a cache-ben, a Redis- és a rate limit modulban és a GraphQL logging pluginban. A formátum a jelenlegi `graphql.request` eseménnyel kompatibilis maradjon.
@@ -498,6 +520,7 @@ LIMIT $4;
 ### D2. OpenTelemetry
 
 **Feladat**
+
 1. **Jóváhagyás kell**: `@vercel/otel` és opcionálisan `@prisma/instrumentation`.
 2. Hozz létre `instrumentation.ts` fájlt (a projekt `src/` mappát használ, ezért a `src/instrumentation.ts` útvonalon; ELLENŐRIZD a Next.js dokumentációban), `registerOTel` hívással.
 3. Adj saját spant a GraphQL műveletekhez (operation név, durationMs, userClass a logolt formában) a logging plugin mellett.
@@ -511,6 +534,7 @@ LIMIT $4;
 **Cél (F15)**
 
 **Feladat**
+
 1. A visszafordíthatatlan admin műveletek (`deleteAllUser`, `deleteAllRecipes`) írjanak `AuditLog` bejegyzést ugyanabban a `prisma.$transaction`-ben, mint maga a törlés, a `console.warn` helyett.
 2. Az `AdminService` metadata-műveleteinél az audit-írás maradhat a művelet után, de hiba esetén ne csak `console.error` legyen: használd a loggert (D1), és fontold meg az `after()`-t.
 3. Az `assertAdminRole` duplikációját szüntesd meg egy központi `policy` modullal (`UserRole` enum használatával a jelenlegi `string` helyett).
@@ -526,6 +550,7 @@ LIMIT $4;
 **Cél (F22)**
 
 **Feladat**
+
 1. Külön branchen cseréld a `generator client` providert `prisma-client`-re, add meg a kötelező `output` útvonalat, és frissítsd az importokat (`@prisma/client` → a generált útvonal) az egész kódbázisban és a Biome `noRestrictedImports` szabályában.
 2. **ELLENŐRIZD ELŐSZÖR**: a Next.js 16 + Turbopack kombinációnál ismert buktatókat (például `serverExternalPackages`, `.prisma/client` feloldás); a `pnpm build`, `pnpm dev` és a Vercel build is menjen át.
 3. A `package.json` `build`, `typecheck` és `postinstall` scriptjei maradjanak helyesek.
@@ -538,6 +563,7 @@ LIMIT $4;
 ### D5. Dokumentáció és státusz frissítése
 
 **Feladat**
+
 1. Frissítsd: `docs/GRAPHQL.md` (allowlist, jogosultsági modell, rate limit csoportok), `docs/cache-policy.md` (új cache-modul), `README.md` (új környezeti változók, scriptek).
 2. Javítsd a `docs/audit-status-consolidated-2026-08-30.md` S6 sorát (vagy a folytatásban hozz létre új státuszdokumentumot a mai dátummal), és jelöld az elkészült tételeket.
 3. Írj egy `docs/architecture.md` fájlt a 3. szakasz struktúrájával és a függőségi szabályokkal.

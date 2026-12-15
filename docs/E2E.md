@@ -3,6 +3,7 @@
 ## Overview
 
 This project uses Playwright for end-to-end (E2E) testing. Tests live in the `e2e/` folder and follow a small convention to keep tests maintainable and stable:
+
 - `e2e/test-cases/` — reusable test-case functions that perform atomic checks (export functions like `shouldRenderHomePage(page)`).
 - `e2e/suites/` — high-level test suites that call the test-case functions and define the `test()` wrappers.
 
@@ -38,6 +39,7 @@ CI=1 pnpm test:e2e
 ## Playwright config highlights
 
 The project ships `playwright.config.ts` which configures:
+
 - `baseURL` pointing to the local dev server (`http://127.0.0.1:3000`).
 - `webServer` section that runs `pnpm exec next dev --hostname 127.0.0.1 --port 3000` when tests start. `DATABASE_URL` and `NEXTAUTH_SECRET` are passed through the `env` option. When they are unset, the config uses e2e-only fallback values (never used outside the Playwright dev server); `NEXTAUTH_SECRET` is also replaced when it is shorter than 32 characters.
 - reporters: HTML, GitHub, and `json` (for CI summaries).
@@ -46,6 +48,7 @@ The project ships `playwright.config.ts` which configures:
 ## Writing tests
 
 Prefer the `test-cases` → `suites` pattern:
+
 - Test-case functions should accept a Playwright `page` and perform a single intent (render check, navigation, user flow step).
 - Suite files (under `e2e/suites`) import test-case functions and call them inside `test(...)` wrappers.
 

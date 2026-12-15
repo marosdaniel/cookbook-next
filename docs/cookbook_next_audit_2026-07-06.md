@@ -181,6 +181,7 @@ model MetadataEntry {
 ```
 
 **Migrációs stratégia**:
+
 1. Migráció + seed script: a [metadata.ts](../src/lib/data/metadata.ts) tartalmának egyszeri beinsertálása.
 2. A `getAllMetadata` resolver átáll `prisma.metadataEntry.findMany({ where: { isActive: true }, orderBy: [{ type: 'asc' }, { sortOrder: 'asc' }] })`-ra, Redis cache-eléssel (TTL 1 óra + invalidáció admin mutációknál — a master data ritkán változik).
 3. A kliensoldali flow (Redux + `useRecipeMetadata`) **változatlan marad**, mert a válasz shape ugyanaz.
@@ -496,6 +497,7 @@ Bővítendő a `buildRecipeJsonLd` is: `aggregateRating` (megvan az adat!), `aut
 ### 6.1 Javasolt architektúra — kétfázisú
 
 **Fázis 1 (S) — localStorage-only, vendégnek és bejelentkezettnek egyaránt:**
+
 - Kulcs: `cookbook:recently-viewed:v1`, tartalom: `Array<{ id: string; viewedAt: number }>`, max **12 elem**, FIFO + dedup (újranézés → elem előre).
 - Írás: a recept-detail oldal kliens komponensében `useEffect`-ből (nem RSC-ben — ne blokkolja a renderelést).
 - Olvasás: HomePage-en új GraphQL query hidratálja az ID-kat:

@@ -81,6 +81,7 @@ A Vercel Hobby csomag számos ingyenes, kódmódosítást nem igénylő feature-
 | **V-P1-6** | Konfig & CI           | Cron job error handling, draft mode secret key management.                                                                            | `vercel.json` configuration: `crons` array definiálása + error notifikáció (Vercel Dashboard email). Draft Mode secret (`VERCEL_DRAFT_SECRET`) `.env.local`-ben, majd `/api/draft` auth route-ban validálása. Tesztelés: `vercel env pull` + `pnpm dev`-ben `draftMode().enable()`.                                                                                                                                                                                                                      | **S**   | Csak konfigurációs munka                            |
 
 **Kapcsolódások**:
+
 - V-P1-1 (Flags) + N-P0-3 (monitoring) = maintenance-mode flag → status page trigger
 - V-P1-2 (Analytics) + N-P2-9/N-P2-10 (Umami consent) = kétszintű analytics: Vercel Web Analytics (kód nélkül) + Umami (személyre szabott)
 - V-P1-3 (Draft Mode) + N-P2-5 (RecipeStatus) = draft recipe preview a `/api/draft` route-on

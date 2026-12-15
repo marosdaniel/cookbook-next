@@ -62,6 +62,7 @@ convert logo-dark.png -resize 16x16 -define icon:auto-resize=16,32,48 public/fav
 ## Ellenőrzés
 
 Miután elkészültek a favicon-ok, ellenőrizd:
+
 1. **Fájl méretek:**
    - favicon-16x16.png: ~500 bytes
    - favicon-32x32.png: ~1-2 KB

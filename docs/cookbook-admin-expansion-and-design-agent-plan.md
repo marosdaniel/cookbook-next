@@ -43,6 +43,7 @@ Projekt: cookbook-next (Next.js App Router, TypeScript, pnpm, Mantine 9, motion,
 ## 2. Az admin felület jelenlegi állapota
 
 **Elkészült** (az átnézés alapján)
+
 - `/admin` védett layout (`layout.tsx`): bejelentkezés és `ADMIN` szerep ellenőrzés, `robots: noindex`, E2E route-guard teszt.
 - `AdminShell`: Mantine `AppShell`, 260 px navbar, fejléc breadcrumb-bal, `ThemeSwitcher` (világos/sötét) és `LanguageSelector`.
 - Metadata-kezelő (`/admin/metadata`): típusonkénti `Tabs` darabszám-jelvénnyel, `Table` (sorrend, címke, fordítási kulcs, aktív kapcsoló, szerkesztés), létrehozó/szerkesztő `Modal`, betöltési skeleton, üres állapot (`EmptyState`), `motion` sor-belépés (lépcsőzés 15 sorig).
@@ -160,6 +161,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 **Cél (AF10)**: közös, téma-biztos építőelemek.
 
 **Feladat**
+
 1. Hozz létre egy `src/components/admin/` mappát az alábbi komponensekkel (mind kliens vagy szerver, ahol értelmes, `data-testid`-del és Vitest teszttel):
    - `AdminPageHeader` (cím, leírás, elsődleges művelet, opcionális `Breadcrumbs` és fülek),
    - `AdminCard` (felület: Mantine `Paper` alapértelmezéssel, kerettel; ne égess be színt),
@@ -173,6 +175,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 3. A meglévő komponensekben cseréld a fix `color="pink"` ikonszínt a téma primary színére.
 
 **Elfogadási feltételek**
+
 - Minden komponens olvasható mindkét témában (kézi ellenőrzés, képernyőképekkel a PR leírásában).
 - Nincs hex szín és nincs fix `c="gray.x"` az új fájlokban.
 - A komponensekhez Vitest tesztek.
@@ -186,6 +189,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 **Cél (AF1, AF10, AF11)**
 
 **Feladat**
+
 1. Az `ADMIN_ROUTES` és egy új `ADMIN_NAV` konfiguráció (csoportok, ikonok, útvonalak, i18n kulcsok) legyen az egyetlen forrás a navbarhoz és a breadcrumbhoz. A breadcrumb a konfigurációból épüljön fel, ne `startsWith` ellenőrzésekből.
 2. Navbar: csoportosított szekciók (Áttekintés, Tartalom, Emberek, Rendszer), szekciófejlécek, aktív elem `layoutId` kapszulával (`motion`), ikonok (`@tabler/icons-react`).
 3. Asztali gépen összecsukható ikon-sín (72 px) tooltip-pel; a választás `localStorage`-ben marad; mobilon fiók (a meglévő viselkedés).
@@ -202,6 +206,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-3. Gyorsparancs-paletta
 
 **Feladat**
+
 1. Építs egy admin gyorsparancs-palettát a `@mantine/spotlight` csomaggal (már függőség; nézd meg, használja-e már a projekt máshol, és kövesd azt a mintát): navigációs parancsok (az `ADMIN_NAV`-ból), gyors műveletek ("Új metadata", "Téma váltása"), és a későbbi lépésekhez kapcsolódó kereső-bővítési pont (felhasználók, receptek).
 2. Gyorsbillentyű: Ctrl + K (Mac: Cmd + K); a fejlécben látható gomb is megnyitja.
 3. Minden felirat i18n kulcsból.
@@ -217,6 +222,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 **Cél (AF2, AF3, AF4, AF5, AF9, AF11)**
 
 **Feladat**
+
 1. **Rate limit**: a backend terv A3 lépése szerinti "admin" csoportba tedd az admin metadata mutációkat (kiindulás: 60 kérés / 10 perc), ne a közös szigorú vödörbe. Ha az A3 még nem készült el, hozz létre egy külön, nagyobb limitű vödröt az admin metadata műveleteknek a jelenlegi `rateLimit.ts`-ben.
 2. **Hibakezelés**: a `handleToggleActive` és `handleMove` hívásokat tedd `try/catch`-be; hibánál `showErrorNotification`, 429-nél barátságos üzenet ("Túl sok módosítás, próbáld később"); a sikeres visszafordítható műveletnél `showUndoNotification` (deaktiválás visszavonása).
 3. **Átrendezés**: vezess be húzással történő sorrendezést a `motion` `Reorder` komponensével (nincs új csomag), kézfogantyúval (`IconGripVertical`). A fel/le nyilak maradjanak billentyűzet-hozzáférhető alternatívaként. A húzás közben csak a helyi állapot változik (optimista), a mentés a húzás végén **egyetlen** `reorderMetadata` mutációval történjen (rövid debounce-szal), hiba esetén visszagörgetés az előző sorrendre. ELLENŐRIZD ELŐSZÖR, hogy a `Reorder` jól működik-e `<table>` soron; ha nem, használj `Table` helyett div-alapú rácsot erre a nézetre, vagy fontold meg az `@hello-pangea/dnd` bevezetését (JÓVÁHAGYÁS KELL).
@@ -237,6 +243,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 **Cél (AF6)**: az admin deploy nélkül tudjon új kategóriát vagy címkét felvenni, saját fordítással.
 
 **Feladat**
+
 1. **Előbb csak tervet írj** (`docs/admin-metadata-translations-plan.md`), és állj meg a tulajdonos jóváhagyásáig. Mutasd be a lehetőségeket:
    - (a) a jelenlegi megoldás megtartása (a fordítási kulcsot a locale-fájlokból választja az admin);
    - (b) `MetadataTranslation` tábla (`metadataId`, `locale`, `label`), amelyet az admin szerkeszt (en-gb, hu, de), a locale-fájl kulcs pedig tartalék (fallback);
@@ -253,6 +260,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 **Cél (AF8)**: `UserStatus` és `RecipeStatus`.
 
 **Feladat**
+
 1. Add hozzá a Prisma sémához az `UserStatus` (`ACTIVE`, `SUSPENDED`) és `RecipeStatus` (`DRAFT`, `PUBLISHED`, `HIDDEN`) enumokat, a `User.status` és `Recipe.status` mezőket (alapértelmezés: `ACTIVE`, illetve `PUBLISHED`), az indexekkel (`@@index([status])`, `@@index([status, createdAt])`), és írj migrációt. A meglévő sorok kapjanak alapértelmezett értéket.
 2. **Felfüggesztett felhasználó**: nem léphet be (az `authorize` és a `jwt` callback ellenőrizze az állapotot), és a felfüggesztéskor a `sessionVersion` nő, hogy a meglévő munkamenetei azonnal érvénytelenek legyenek.
 3. **Recept-állapot a publikus olvasási utakon**: minden publikus útvonal csak `PUBLISHED` receptet adjon vissza, a tulajdonos és az admin kivételével: `getRecipes` (a keresési ággal együtt), `getRecipeById`, `getRecipeBySlugOrId`, `getRecipesByUserId`, kedvencek, követett felhasználók legutóbbi receptjei, `sitemap.ts`, `feed.xml`, a recept `opengraph-image`. Ellenőrizd az összes említést a kódkeresésben.
@@ -268,6 +276,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-7. Felhasználó-kezelés (backend)
 
 **Feladat**
+
 1. `AdminService` bővítése (a meglévő mintát követve, repository és domain-hibák használatával, ha a backend terv B2-B4 lépései elkészültek):
    - `listUsers({ search, role, status, after, limit })` cursor-paginációval (a meglévő `(createdAt, id)` minta), a kimenet PII-szűkített (email csak admin számára, ami itt természetes); `resolveQueryLimit` használata;
    - `setUserRole(actorId, userId, role)`: önvédelem és utolsó-admin szabály, `sessionVersion` növelés;
@@ -288,6 +297,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-8. Felhasználó-kezelés (UI)
 
 **Feladat**
+
 1. Új `/admin/users` oldal (ADMIN_ROUTES, navbar, breadcrumb, i18n `admin.users.*` mindhárom locale-ban).
 2. `AdminPageHeader`, `DataToolbar` (keresés: név, felhasználónév, email; szűrők: szerep, állapot; az állapot a keresési paraméterekben), tábla: avatar-monogram, név és felhasználónév, email, `RoleBadge`, `StatusBadge`, regisztráció ideje, receptek száma, sorműveletek (`Menu`).
 3. Lapozás "Továbbiak betöltése" gombbal (a meglévő cursor-mintához illeszkedve), betöltési skeleton, üres és hibaállapot.
@@ -305,6 +315,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-9. Recept-moderáció
 
 **Feladat**
+
 1. **Backend**: `AdminService` metódusok: `listRecipes({ search, status, authorId, categoryKey, after, limit })`, `setRecipeStatus(actorId, recipeId, status, reason?)` (elrejtés/megjelenítés), `deleteRecipe` (admin által, indokkal). Audit: `RECIPE_HIDDEN`, `RECIPE_UNHIDDEN`, `RECIPE_DELETED`. Státuszváltáskor a recept-lista verziója és a detail/slug kulcsok érvénytelenednek (cache-modul), a sitemap és a feed a következő kérésnél frissül.
 2. **GraphQL**: `adminRecipes`, `adminSetRecipeStatus`, `adminDeleteRecipe`; regisztrálás az AD-7 3. pontja szerint.
 3. **UI**: új `/admin/recipes` oldal: tábla (kép, cím, szerző, kategória, `StatusBadge`, értékelés, létrehozás ideje), szűrők, előnézeti `Drawer` (a recept olvasható nézete, alap adatok, szerző), sorműveletek (elrejtés/megjelenítés visszavonás-értesítéssel, törlés begépelős megerősítéssel), kötegelt elrejtés. A közvetlen megtekintés linkje új lapon nyílik.
@@ -319,6 +330,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-10. Audit napló nézet
 
 **Feladat**
+
 1. **Backend**: `adminAuditLog({ actorId, action, targetType, targetId, from, to, after, limit })` lekérdezés cursor-paginációval; csak olvasható, nincs törlő mutáció. Az `actorId` mellé a megjelenítéshez a felhasználónév feloldása (DataLoader vagy batch lekérdezés, törölt felhasználónál "törölt felhasználó").
 2. **UI**: `/admin/audit-log` oldal: szűrőcsíkok (művelet, célpont típusa, szerző), dátumtartomány (JÓVÁHAGYÁS KELL `@mantine/dates` csomaghoz; ennek hiányában két natív `date` mező), nézetváltó (tábla és Mantine `Timeline`), sorra kattintva különbség-megjelenítő (before/after JSON, a változott mezők kiemelve), a `target` linkje a megfelelő admin oldalra, "Továbbiak betöltése".
 3. A megjelenítés ne mutasson PII-t; a payload-ban tárolt adatokat se jelenítsd meg szűretlenül.
@@ -334,6 +346,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-11. Dashboard
 
 **Feladat**
+
 1. **Backend**: `adminStats` lekérdezés aggregátumokkal: felhasználók és receptek száma, új regisztrációk és receptek az elmúlt 7/30 napban (napi bontás), értékelések száma és átlaga, legjobban értékelt receptek, receptek kategóriánként, legutóbbi 8 audit-bejegyzés. A lekérdezések legyenek hatékonyak (aggregátumok az adatbázisban, nem alkalmazásbeli számolás), az eredmény Redis gyorsítótárban 5 percig. A szerepkör-ellenőrzés és az AD-7 3. pontja szerinti regisztráció kötelező.
 2. **Rendszerállapot kártya**: adatbázis-ping késleltetése, Redis elérhetőség (a meglévő megszakító állapota; ehhez exportálj egy olvasó függvényt a `redis.ts`-ből), verzió (`package.json`) és a commit azonosító (`VERCEL_GIT_COMMIT_SHA`, ha elérhető; az `src/env.ts`-ben vedd fel opcionális változóként).
 3. **UI**: az `/admin` oldal a dashboard (az átirányítás megszűnik): `StatCard`-ok `Sparkline`-nal és trend-jelvénnyel, területdiagram (új felhasználók/receptek), fánkdiagram (receptek kategóriánként), legjobb receptek lista, aktivitás-folyam (audit), rendszerállapot. A diagramok `@mantine/charts` komponensek (JÓVÁHAGYÁS KELL: `@mantine/charts` és `recharts`; a Mantine Charts a Recharts-ra épül). A diagramszínek téma színnevek (nem hex), mindkét témában olvashatók; a diagramoknak szöveges összefoglalójuk van.
@@ -350,6 +363,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-12. Rendszer-eszközök
 
 **Feladat**
+
 1. `/admin/tools` oldal (Rendszer csoport):
    - **Cache-kezelés**: a metadata-gyorsítótár és a recept-lista verzió kézi érvénytelenítése (az érvénytelenítő függvényekre épít), megerősítéssel.
    - **Metadata export/import**: JSON letöltés az összes metadata-elemről; import szárazfutással (előnézet: mi jönne létre/változna), majd megerősített alkalmazás. Az import ugyanazokat az ellenőrzéseket futtatja, mint a létrehozás (kulcsminta, ismert fordítási kulcs).
@@ -365,6 +379,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-13. Admin biztonsági megerősítés
 
 **Feladat**
+
 1. **Admin-munkamenet**: rövidebb élettartam adminoknak (pl. 8 óra a mostani 14 nap helyett, a szerepkör szerint); dokumentáld a hatását.
 2. **Újrahitelesítés ("sudo mód")**: destruktív műveleteknél (felhasználótörlés, recept végleges törlés, import, tömeges műveletek) kérj jelszót újra; sikeres megadás után rövid (10 perces) emelt jogosultságú, HttpOnly süti, amelyet a szerveroldal ellenőriz. A kliens megerősítő modálja ne legyen az egyetlen védelem.
 3. **Opcionális TOTP 2FA adminoknak** (JÓVÁHAGYÁS KELL: például `otplib`): beállítás QR-kóddal, helyreállító kódok, ellenőrzés belépéskor admin szerepnél. Külön tervdokumentum jóváhagyás után valósítható meg.
@@ -380,6 +395,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-14. i18n, hozzáférhetőség, reszponzivitás
 
 **Feladat**
+
 1. Az összes `admin.*` kulcs teljes mindhárom locale-ban (en-gb, hu, de); ellenőrizd, hogy nincs hiányzó kulcs (írj egy tesztet, amely összeveti a locale-fájlok kulcskészletét).
 2. Billentyűzet: minden művelet elérhető billentyűzettel; a `Drawer` és `Modal` fókuszt kezel; a gyorsparancs-paletta és a sorműveletek nyíl- és Enter-vezérelhetők; a húzás alternatívája a nyilak.
 3. Képernyőolvasó: ikongombok `aria-label`-lel, táblázat-fejlécek, állapotváltozások `aria-live` régióban.
@@ -396,6 +412,7 @@ Mindenhol a globális `MotionConfig reducedMotion="user"` érvényes; csökkente
 ### AD-15. Tesztek és dokumentáció
 
 **Feladat**
+
 1. Playwright E2E: admin route-guard (meglévő), metadata átrendezés, szerepváltás, felfüggesztés (utána a felhasználó nem lép be), recept elrejtése (utána a publikus link 404), audit-bejegyzés megjelenése, sötét/világos téma váltás az admin oldalon (a téma megmarad).
 2. Frissítsd: `docs/admin-panel-plan-2026-08-30.md` státusz-szakaszát vagy írj új, dátumozott státuszdokumentumot; `docs/GRAPHQL.md` (új admin műveletek, jogosultság, rate limit csoport); `docs/cache-policy.md`; hozz létre `docs/admin-design-system.md` fájlt a 3. szakasz tartalmával (tokenek, komponensek, mozgás, hozzáférhetőségi szabályok).
 

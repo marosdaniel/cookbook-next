@@ -88,5 +88,4 @@ export type AdminUserActionError =
   | 'UNKNOWN';
 
 export type AdminUserActionResult =
-  | { ok: true }
-  | { ok: false; error: AdminUserActionError };
+  { ok: true } | { ok: false; error: AdminUserActionError };

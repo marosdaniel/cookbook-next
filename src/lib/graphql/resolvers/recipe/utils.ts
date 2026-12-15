@@ -38,8 +38,7 @@ export const resolveAuthenticatedUser = async (context: GraphQLContext) => {
 };
 
 type GeneratedRecipeInput =
-  | GeneratedRecipeCreateInput
-  | GeneratedRecipeEditInput;
+  GeneratedRecipeCreateInput | GeneratedRecipeEditInput;
 
 type NormalizableRecipeInput = Omit<
   GeneratedRecipeInput,

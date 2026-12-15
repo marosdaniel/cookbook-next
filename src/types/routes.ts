@@ -83,14 +83,12 @@ type StaticProtectedRoute = Exclude<
 >;
 
 export type PublicRoute =
-  | StaticPublicRoute
-  | ReturnType<typeof recipeDetailRoute>;
+  StaticPublicRoute | ReturnType<typeof recipeDetailRoute>;
 
 export type AuthRoute = (typeof AUTH_ROUTES)[keyof typeof AUTH_ROUTES];
 
 export type ProtectedRoute =
-  | StaticProtectedRoute
-  | ReturnType<typeof recipeEditRoute>;
+  StaticProtectedRoute | ReturnType<typeof recipeEditRoute>;
 
 export type AppRoute = PublicRoute | AuthRoute | ProtectedRoute;
 

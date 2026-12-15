@@ -171,6 +171,7 @@ import { listItemVariants, listVariants } from '@/lib/motion/variants';
 ```
 
 Megjegyzések:
+
 - `mode="popLayout"`: kilépő kártya nem tolja szét a gridet.
 - A stagger csak az **első** renderre fut (variants a szülőn `initial`-lel); Load More-nál az új elemek `listItemVariants`-szal lépnek be, a régiek nem animálnak újra.
 - Teljesítmény: `layout` animáció 30+ kártyánál mobilon drága lehet → `layout` csak `md+` viewporton (`useMediaQuery`), mobilon csak opacity-belépés. (Részletek: [responsive-audit-2026-08-30.md](responsive-audit-2026-08-30.md) 5. szekció.)

@@ -28,6 +28,7 @@ This document explains the GitHub Actions CI/CD pipeline defined in `.github/wor
 ## Overview
 
 The pipeline is named **"Deploy to Vercel Production"** and automates the full software delivery lifecycle:
+
 - **Validates** code quality (lint, types, unit tests, integration tests)
 - **Scans** commits and the working tree for accidentally committed secrets
 - **Tests** the app end-to-end in a real browser via Playwright
@@ -52,6 +53,7 @@ The workflow runs on three events:
 ### Path filters (`paths-ignore`)
 
 The workflow is smart about what actually warrants a run. It **skips** triggering when only these files change:
+
 - `**.md` — documentation files
 - `docs/**` — docs folder
 - `.vscode/**` — editor settings
@@ -71,6 +73,7 @@ concurrency:
 ```
 
 This prevents redundant pipeline runs:
+
 - **On PRs**: if you push two commits in quick succession, the first run is automatically cancelled when the second starts. Only the latest code is tested.
 - **On `main`**: runs are never cancelled mid-flight. A deployment in progress always completes, ensuring a stable production state.
 
@@ -114,7 +117,7 @@ quality-checks + e2e
 | ------------------------------ | -------------------------------- | -------------------------------------------------------------------------------------- |
 | Checkout code                  | `actions/checkout@v7`            | Clones the repository at the triggering commit                                         |
 | Setup pnpm                     | `pnpm/action-setup@v6`           | Installs pnpm 12.3.4, matching the `packageManager` field in `package.json`            |
-| Setup Node.js                  | `actions/setup-node@v7`          | Installs Node.js 26.13 and restores the pnpm dependency cache                         |
+| Setup Node.js                  | `actions/setup-node@v7`          | Installs Node.js 26.13 and restores the pnpm dependency cache                          |
 | Install dependencies           | `pnpm install --frozen-lockfile` | Installs all project dependencies from the lockfile                                    |
 | Run Biome Lint                 | `pnpm lint:fix`                  | Runs Biome static analysis and auto-fixes formatting issues                            |
 | Verify GraphQL generated types | `pnpm codegen:check`             | Verifies generated GraphQL types are synchronized with the schema and client documents |
@@ -213,6 +216,7 @@ quality-checks + e2e
 | Deploy to GitHub Pages              | Deploys the artifact to `https://marosdaniel.github.io/cookbook-next/`                                                                                  |
 
 **Published URLs:**
+
 - `https://marosdaniel.github.io/cookbook-next/coverage/` — interactive coverage report
 - `https://marosdaniel.github.io/cookbook-next/e2e/` — Playwright HTML report with traces and screenshots
 
@@ -256,6 +260,7 @@ quality-checks + e2e
 **Key detail**: `fetch-depth: 0` is set on the checkout step. This is required because semantic-release needs the full git history to determine what has changed since the last release.
 
 **How it works**: semantic-release reads all commits since the last tag, analyses their prefixes (`feat:`, `fix:`, `chore:`, `BREAKING CHANGE:`, etc.), and:
+
 1. Determines the next [semver](https://semver.org/) version (`MAJOR.MINOR.PATCH`)
 2. Creates a git tag
 3. Publishes a GitHub Release with a generated changelog
@@ -309,6 +314,7 @@ Codecov upload in `test-coverage` uses `codecov/codecov-action@v7` without an ex
 ## Why This Pipeline Exists
 
 Without automation, the equivalent manual process for every merge would be:
+
 1. Pull the latest code
 2. Run lint and fix issues
 3. Run the type checker
@@ -323,6 +329,7 @@ Without automation, the equivalent manual process for every merge would be:
 That is ~10 manual steps, each of which can be forgotten, skipped under time pressure, or done inconsistently between developers. The pipeline eliminates every one of them.
 
 **Concrete benefits:**
+
 - **Broken code never reaches production** — all tests must pass before deployment
 - **Database migrations are always applied** before the new code is live, keeping the schema and application in sync
 - **Test results are always visible** — no need to ask "did the tests pass?" on a PR; the summary is right there

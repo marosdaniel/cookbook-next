@@ -52,6 +52,7 @@
 | **Federation**          | Natív támogatás                  | Mesh/Gateway-vel                      | N/A                    |
 
 **Javaslat**: A jelenlegi app méretéhez (egyetlen monolitikus API endpoint) az Apollo tökéletesen megfelel. **Nem indokolt** áttérni tRPC-re, mert:
+
 - A GraphQL séma jól struktúrált, a kliensoldali query-k field-level szelekciót használnak
 - A DataLoader minta jól ki van használva
 - Federation/subgraph **nem szükséges**, amíg az app egyetlen deployable unit marad
@@ -63,6 +64,7 @@
 ✅ **Megoldva**: az Apollo kliens cache konfigurációja már tartalmaz `typePolicies`-t a `Query` mezőkhez, `Recipe` és `User` `keyFields`-szel, valamint lista-merge stratégiákat az ismételt lekérdezésekhez.
 
 **Megvalósítottak**:
+
 - `getRecipes`, `getRecipesByUserId`, `getFavoriteRecipes` és `getFollowing` lekérdezésekhez `merge` policy
 - `Recipe` és `User` típusok `keyFields: ['id']` normalizációja
 - `cache-first` / `cache-and-network` alapértelmezett fetch policy-k a különböző query típusokhoz
@@ -72,11 +74,13 @@
 #### DataLoader — N+1 probléma
 
 ✅ **Jól megoldva** a rating/favorite/userRating aggregációknál:
+
 - [createRatingsLoader](file:///Users/marosdaniel/Documents/private/home_project/cookbook-next/src/lib/dataloader/loaders.ts#L18-L43) — `groupBy` batch query
 - [createIsFavoriteLoader](file:///Users/marosdaniel/Documents/private/home_project/cookbook-next/src/lib/dataloader/loaders.ts#L52-L68) — batch favorites check
 - [createUserRatingLoader](file:///Users/marosdaniel/Documents/private/home_project/cookbook-next/src/lib/dataloader/loaders.ts#L73-L91) — batch user ratings
 
 ⚠️ **Hiányzó DataLoader-ek**:
+
 - `Recipe.author` — a `getRecipes` query-ben `include: { author: true }` van, ami JOIN-t csinál, de ha az `author` field külön resolver lenne, DataLoader kellene. Jelenleg Prisma `include` megoldja, de ez N+1-re is hajlamos nagy listák esetén
 - `User.recipes` / `User.favoriteRecipes` — a `getUserById`-ban egyszerre include-ol mindent, ami nem ideális nagy adatmennyiségnél
 
@@ -85,6 +89,7 @@
 ✅ **Megvalósítva**: a `Recipe`, `Ingredient`, `PreparationStep` és `Rating` modellek már tartalmaznak explicit indexeket.
 
 Meglévő indexek:
+
 | Mező                       | Állapot                   |
 | -------------------------- | ------------------------- |
 | `Recipe.createdBy`         | ✅ `@@index([createdBy])` |
@@ -126,11 +131,13 @@ Meglévő indexek:
 Tény: a fájl **jelen van a munkamappában**, és tartalmaz éles hitelesítő adatokat, de a repo állapota szerint **nem követett fájl** (a `.gitignore` által fedett `.env*` mintának köszönhetően), és a jelenlegi git history-ban **nem találtunk nyomot arra**, hogy valaha is commitolva lett volna.
 
 Ezért a pontos megfogalmazás a következő:
+
 - a hitelesítő adatok valóban jelen vannak a lokális munkamappában;
 - a jelenlegi git állapotában nem szerepelnek mint commitolt vagy követett fájlok;
 - a kockázat mégis valós, mert bármelyik másik helyre került fájl vagy export (pl. log, backup, screenshot, véletlen másolás) kompromittálhatja a hitelesítő adatokat.
 
 **Azonnali teendők**:
+
 1. Ellenőrizni: `git log --all --full-history -- .env .env.*` — volt-e valaha commitolva
 2. Ha bármilyen környezetben megjelenik a fájl tartalma, Neon Dashboard-on **azonnal rotálni** a DB jelszót
 3. A `.env` fájl soha nem szabad, hogy éles adatokat tartalmazzon lokálisan — használj `.env.local`-t (ami szintén gitignore-olva van)
@@ -205,6 +212,7 @@ A [next.config.ts](file:///Users/marosdaniel/Documents/private/home_project/cook
 ### 2.8 Dependency vulnerability scan
 
 A `pnpm audit` futtatása szükséges a teljes audithoz. Ismert kockázatok:
+
 - `bcrypt` native addon — build-time dependency vulnerability lehetséges
 - `isomorphic-dompurify` — függ `jsdom`-tól, ami rendszeresen kap security patch-eket
 
@@ -215,6 +223,7 @@ A `pnpm audit` futtatása szükséges a teljes audithoz. Ismert kockázatok:
 ### 3.1 Jelenlegi funkciók összefoglalása
 
 ✅ Megvan:
+
 - Receptek CRUD (létrehozás, szerkesztés, törlés)
 - Felhasználó regisztráció/bejelentkezés (Credentials provider)
 - Kedvenc receptek (add/remove)

@@ -44,6 +44,7 @@ Jelmagyarázat: **P0** = kritikus/biztonsági, **P1** = fontos, **P2** = nice-to
 **Hol**: `src/app/api/graphql/route.ts` (`authPlugin`, `enforceRateLimit`), `src/lib/graphql/operationsConfig.ts`, `src/lib/rateLimit/rateLimit.ts`.
 
 **Probléma**: a jogosultsági ellenőrzés (`assertGraphQLOperationAuthorized`) és a rate limiter is az operation name alapján dönt. Ezt a nevet a kliens írja a GraphQL dokumentumba. Egy támadó a mutációját elnevezheti egy publikus műveletnek (pl. `GetRecipes`), ekkor:
+
 - az auth-ellenőrzés publikus műveletnek látja,
 - a rate limiter a laza globális limitet (100/perc) alkalmazza a szigorú helyett.
 
@@ -52,6 +53,7 @@ A kommentár szerint a kliens által küldött `operationName` nem megbízható,
 **Enyhítő tényező**: a resolverek és a service-ek külön ellenőrzik a `userId`-t és a szerepkört (pl. `changePassword`, `deleteAllUser`, `AdminService.assertAdminRole`), tehát a tényleges kár korlátozott. Ez azonban nem mentesít a rétegezett védelem kijavítása alól.
 
 **Javítás**:
+
 1. A jogosultságot a művelet **gyökérmezői (root field)** szerint ellenőrizd (`requestContext.operation.selectionSet`), ne a név szerint. Térképezd a gyökérmezőket szerepkörökre (`createRecipe` → USER, `deleteAllUser` → ADMIN, stb.).
 2. A rate limitet is az Apollo `didResolveOperation` fázisában alkalmazd (a valós művelettel), ne a nyers kérés-törzsből regexszel kinyert névvel.
 3. A `GraphQLError` kóddal (`RATE_LIMITED`) lehet visszautasítani.
@@ -87,6 +89,7 @@ A kommentár szerint a kliens által küldött `operationName` nem megbízható,
 **Hol**: `UserService.resetPassword`.
 
 **Problémák**:
+
 - Ha az email-küldés elbukik, csak létező fióknál jön 500 hiba. Ez felhasználó-felderítést enged.
 - A küldés szinkron, így az időkülönbség is elárulja a fiók létezését.
 - A nem létező email-cím és a felhasználó email-címe is bekerül a logba (PII).
@@ -150,12 +153,14 @@ Az argon2id beállítás (64 MiB, t=3, p=1) az OWASP minimuma (19 MiB, t=2, p=1)
 **Hol**: `RecipeService.getRecipes`, keresési ág.
 
 **Problémák**:
+
 - a keresési ág nem használ `take`-et,
 - a találatokat similarity szerint kéri, majd memóriában `indexOf`-fal rendezi újra,
 - az `endCursor` `createdAt` alapú, a találati sorrend viszont relevancia alapú, így a következő oldal valószínűleg következetlen,
 - a sémában csak btree `@@index([title])` van, ami a `%` trigram-operátort nem gyorsítja (a migrációkat nem néztem).
 
 **Javítás**:
+
 1. Keyset-lapozás (score, id) szerint SQL-ben, `LIMIT`-tel.
 2. GIN `gin_trgm_ops` indexek a keresett oszlopokra.
 3. Alternatíva: Postgres full-text (`tsvector` generált oszlop) `unaccent`-tal a magyar ékezetekhez.
@@ -163,6 +168,7 @@ Az argon2id beállítás (64 MiB, t=3, p=1) az OWASP minimuma (19 MiB, t=2, p=1)
 ### B11. Redis cache (P1, M)
 
 **Problémák**:
+
 - az Upstash JSON-ból a `Date` mezők stringként jönnek vissza, de a típusok `Date`-et ígérnek,
 - a `rateRecipe` és `deleteRating` nyers `recipe:${id}` kulcsot töröl a `cacheKeys` helyett (a tényleges kulcsformát nem ismerem, stale cache gyanú, **ellenőrizd**),
 - a `UserService` beégetett `:all` kulcsokat használ, és csak a limit nélküli változatot érvényteleníti,
@@ -321,6 +327,7 @@ Elvárások: minden animációnál `prefers-reduced-motion` kezelés (`MotionCon
 ## 9. Javasolt megvalósítási sorrend
 
 **Sprint 1: biztonság (P0)**
+
 1. B1+B2: operation allowlist és gyökérmező-alapú jogosultság, rate limit átvitele a pluginba.
 2. B3+B4: belépés védelme, külön rate limit vödrök, email szerinti limit a reset-hez.
 3. B12: `cleanUserRecipes` törlése.

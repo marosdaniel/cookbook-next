@@ -16,6 +16,7 @@ This document explains the GraphQL architecture, code generation workflow, secur
 ## Overview
 
 The Cookbook API uses **Apollo Server 5** with a modular GraphQL schema and **GraphQL Code Generator** for type-safe client operations. The architecture enforces security through:
+
 - **Persisted queries** (SHA-256 allowlist) to prevent injection attacks
 - **Field-level authorization** to control access to sensitive user fields
 - **Declarative policies** that scale without hardcoded auth logic
@@ -67,11 +68,13 @@ src/lib/graphql/resolvers/
 ### Why Codegen?
 
 **Problem:** Manually writing GraphQL query results and input types is error-prone:
+
 - Types can drift from schema
 - Duplicated type definitions across frontend and backend
 - No compile-time verification that queries match SDL
 
 **Solution:** `@graphql-codegen/client-preset` automatically generates:
+
 - Input types from schema (e.g., `IngredientInput`, `RecipeCreateInput`)
 - Operation result types for each query/mutation
 - Document registry for Apollo Client type safety
@@ -171,6 +174,7 @@ In [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), after linting
 ```
 
 This ensures the SDL and client documents stay synchronized. Failures indicate:
+
 - A `.graphql` file was modified without regenerating types
 - A query/mutation was added/modified without running `pnpm codegen`
 - An operation type is no longer exported in `queries.ts` or `mutations.ts`
@@ -236,6 +240,7 @@ const fieldAuthPlugin: ApolloServerPlugin = {
 ```
 
 **Benefits:**
+
 - ✅ Declarative authorization (easy to read and maintain)
 - ✅ Scales to many fields without nested permission checks
 - ✅ Enforced at the field resolver level (before data leaves the server)
@@ -248,6 +253,7 @@ const fieldAuthPlugin: ApolloServerPlugin = {
 **Example:** `getFavoriteRecipes` query
 
 **Before (vulnerable):**
+
 ```typescript
 // Client could pass any userId
 const getFavoriteRecipes = async (
@@ -258,6 +264,7 @@ const getFavoriteRecipes = async (
 ```
 
 **After (secure):**
+
 ```typescript
 // userId comes from session context only
 const getFavoriteRecipes = async (
@@ -271,6 +278,7 @@ const getFavoriteRecipes = async (
 ```
 
 **Benefits:**
+
 - ✅ Prevents user ID spoofing
 - ✅ Clear intent: "this query is for the authenticated user"
 - ✅ Easier to test (mock `context.userId` instead of worrying about parameter injection)
@@ -400,6 +408,7 @@ const handleRate = async (recipeId: string, rating: number) => {
 ### Modifying Input Types
 
 Input types are auto-generated from the SDL. To add a field:
+
 1. **Modify the SDL**:
 
 ```graphql
@@ -452,6 +461,7 @@ Fails if any SDL or document changes haven't been regenerated. Useful before com
 ### Debug Generated Types
 
 The generated files are at `src/lib/graphql/generated/`. You can inspect:
+
 - `graphql.ts` – All input types and schema types
 - `gql.ts` – Operation result types and document registry
 - `fragment-masking.ts` – Fragment utilities
@@ -476,6 +486,7 @@ To test the behaviour locally, run the app with `GRAPHQL_ALLOWLIST_ENFORCE=true`
 ### Add a Field Policy
 
 To restrict access to a new sensitive User field:
+
 1. **Add to `fieldPolicies.ts`**:
 
 ```typescript

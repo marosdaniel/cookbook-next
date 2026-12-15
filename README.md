@@ -304,6 +304,7 @@ CI=1 pnpm test:e2e
 ```
 
 Where reports and artifacts are written:
+
 - `playwright-report/` — HTML report (local)
 - `test-results/` — raw results and traces/videos (CI artifact)
 - On CI the reports are uploaded and published to GitHub Pages under the project (see `.github/workflows/deploy.yml`).
@@ -317,6 +318,7 @@ SonarCloud analyzes this project in CI after the coverage report is generated. T
 ### Fetch issues locally
 
 The `sonar:issues` script reads existing issue data from SonarCloud; it does **not** start a new analysis. It fetches all unresolved issues for project key `marosdaniel_cookbook-next`, follows the API pagination, and prints a table with the issue key, severity, type, status, rule, file, line, and message.
+
 1. Create a token in SonarCloud under **My Account → Access Tokens**. The account associated with the token must be able to browse this project.
 2. Add it to the project-root `.env.local` file:
 
@@ -353,21 +355,25 @@ POST /api/graphql
 ### Key Operations
 
 **User queries/mutations:**
+
 - `getUserById`, `getFavoriteRecipes`, `getFollowing` - profile-related data access
 - `createUser`, `updateUser`, `changePassword`, `resetPassword`, `setNewPassword` - account lifecycle and password flows
 - `addToFavoriteRecipes`, `removeFromFavoriteRecipes`, `followUser`, `unfollowUser` - social interactions
 
 **Recipe queries/mutations:**
+
 - `getRecipes` and `getRecipeById` - recipe listing and detail retrieval
 - `createRecipe`, `editRecipe`, `deleteRecipe` - recipe lifecycle
 - `rateRecipe`, `deleteRating` - recipe rating flows
 
 **Metadata queries:**
+
 - `getAllMetadata`, `getMetadataByType`, `getMetadataByKey` - database-backed reference data for categories, labels, units, difficulty, cuisines, dietary flags, allergens, and equipment; admins manage entries in the protected admin panel
 
 ### Authentication & Protection
 
 GraphQL operations are protected based on user roles (public / authenticated user / blogger / admin) via an operation-permission plugin, and additionally hardened with:
+
 - **graphql-armor** (depth/complexity/amount limiting)
 - **Role-based operation authorization** and field-level access checks
 - **Rate limiting** (sliding window via Upstash) on sensitive recipe, password, and admin metadata operations
@@ -390,6 +396,7 @@ GraphQL operations are protected based on user roles (public / authenticated use
 ## 🌍 Internationalization
 
 Supported languages:
+
 - 🇬🇧 English (en-gb)
 - 🇭🇺 Hungarian (hu)
 - 🇩🇪 German (de)
@@ -403,6 +410,7 @@ Language files are located in `src/locales/`.
 The app supports **dark** and **light** themes using Mantine's theming system.
 
 Theme configurations:
+
 - `src/providers/mantine/lightTheme.ts`
 - `src/providers/mantine/darkTheme.ts`
 
@@ -413,6 +421,7 @@ Theme configurations:
 The Prisma schema is located at `prisma/schema.prisma`, running on Neon (serverless Postgres) with connection pooling (`@prisma/adapter-neon`, max 10 connections, 1 use per connection).
 
 **Models:**
+
 - **User** - profile, unique email/username, locale, `role` (`ADMIN` / `USER` / `BLOGGER`), reset-password token/expiry
 - **Recipe** - title/description, unique+indexed `slug`, author (FK), JSON metadata fields (category, labels, difficulty, cuisine, cost level, dietary flags, allergens, equipment), SEO fields (`seoTitle`, `seoDescription`, `socialImage`), time-tracking fields (prep/cook/rest/total minutes), `favoritedBy` (M2M with User)
 - **Ingredient** / **PreparationStep** - recipe sub-entities with cascading delete on recipe removal
@@ -490,11 +499,13 @@ vercel --prod
 ### Environment Variables for Deployment
 
 Set application runtime variables in Vercel project settings:
+
 - `DATABASE_URL`
 - `NEXTAUTH_SECRET`
 - `NEXTAUTH_URL`
 
 Set these as GitHub Actions secrets for CI and deployment:
+
 - `DATABASE_URL`
 - `DIRECT_URL` (optional; defaults to `DATABASE_URL`)
 - `VERCEL_TOKEN`
@@ -505,6 +516,7 @@ Set these as GitHub Actions secrets for CI and deployment:
 ### CI/CD Pipeline
 
 The workflow in [.github/workflows/deploy.yml](.github/workflows/deploy.yml) runs the following stages:
+
 1. **Quality checks**
    - Biome linting
    - GraphQL generated type verification
@@ -536,6 +548,7 @@ git commit -m "docs: update README"
 ```
 
 Useful prefixes:
+
 - `feat:` - new feature
 - `fix:` - bug fix
 - `docs:` - documentation only
@@ -547,6 +560,7 @@ Useful prefixes:
 - `ci:` - CI/CD changes
 
 If you need to skip CI for a docs-only change, you can use:
+
 ```bash
 git commit -m "docs: update README [skip ci]"
 ```
@@ -556,6 +570,7 @@ git commit -m "docs: update README [skip ci]"
 ## 🤝 Contributing
 
 Contributions are welcome. A typical workflow:
+
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Make your changes and add or update tests where relevant
@@ -580,6 +595,7 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 ## 👤 Author
 
 **Daniel Maros**
+
 - GitHub: [@marosdaniel](https://github.com/marosdaniel)
 - Repository: [cookbook-next](https://github.com/marosdaniel/cookbook-next)
 

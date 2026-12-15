@@ -63,6 +63,7 @@
 ## 🎉 Kész! Minden be van állítva!
 
 Az alkalmazás most már rendelkezik:
+
 - Teljes favicon támogatással (minden eszközhöz)
 - PWA képességgel (maskable icon support)
 - Automatikus dark/light mode logo váltással

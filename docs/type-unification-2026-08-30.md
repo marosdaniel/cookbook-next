@@ -65,6 +65,7 @@ Korábban a codegen infrastruktúra teljes volt, de a kliens kézi interfészekk
 ```
 
 Elvek:
+
 1. **Wire-típusok** (mit ad a GraphQL): kizárólag codegen-generált.
 2. **Persistence-típusok**: kizárólag Prisma, és csak a service-rétegben. A `password`/`sessionVersion` így fizikailag nem tud kliens-kódba szivárogni (a kliens-oldali import Biome-szabállyal tiltható).
 3. **View/UI-típusok**: `src/types/*`-ban maradnak, de generált típusból **levezetve** (Pick/Omit/intersection), nem kézzel újraírva.

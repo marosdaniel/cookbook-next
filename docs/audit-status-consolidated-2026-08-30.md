@@ -125,6 +125,7 @@
 A 2026. júliusi auditok óta a projekt **a P0 biztonsági réteget teljesen lezárta** (GraphQL authz, rate limiting, CSP nonce, sessionVersion, request-size limit, secret-scan), és a P1 architektúra-tételek nagy részét is (cursor pagináció, trigram keresés, cache-invalidáció, persisted query allowlist, observability-alapok, Metadata DB-modell). **2026-08-30 folyamán további 5 tétel zárult le**: a saját recept értékelésének tiltása (S13), a session- és locale-cookie biztonsági attribútumainak explicit, tesztelt kontraktja (S14), a receptek dinamikus OG-image-e (SEO7), az RSS-feed (SEO8), és a lista-/detail-projekciók szétválasztása (A5).
 
 **A legkritikusabb nyitott pontok** (részletesen az új backlogban):
+
 1. **next-auth beta production-ben** (S12) — 3 audit óta nyitott.
 2. **Nincs hibamonitoring** (D7) — a maszkolt prod-hibák láthatatlanok.
 3. **Mock „recently viewed” a főoldalon** (F1) — éles UI-ban placeholder adat.
